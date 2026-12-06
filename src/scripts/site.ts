@@ -21,8 +21,18 @@ document.querySelectorAll<HTMLDetailsElement>('details.menu').forEach((menu) => 
 
 // Seletor de desafios (padrão de abas acessível)
 document.querySelectorAll<HTMLElement>('[data-abas]').forEach((raiz) => {
-  const abas = Array.from(raiz.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
-  const paineis = Array.from(raiz.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+  const lista = raiz.querySelector<HTMLElement>('.abas-lista');
+  const abas = Array.from(raiz.querySelectorAll<HTMLButtonElement>('.abas-lista button'));
+  const paineis = Array.from(raiz.querySelectorAll<HTMLElement>('.painel'));
+  lista?.setAttribute('role', 'tablist');
+  lista?.setAttribute('aria-label', 'Desafios');
+  abas.forEach((aba, i) => {
+    aba.setAttribute('role', 'tab');
+    aba.setAttribute('aria-controls', paineis[i].id);
+    paineis[i].setAttribute('role', 'tabpanel');
+    paineis[i].setAttribute('aria-labelledby', aba.id);
+    paineis[i].tabIndex = 0;
+  });
   const ativar = (i: number, foco = false) => {
     abas.forEach((aba, k) => {
       const sel = k === i;
@@ -42,8 +52,8 @@ document.querySelectorAll<HTMLElement>('[data-abas]').forEach((raiz) => {
       if (e.key === 'End') { e.preventDefault(); ativar(n - 1, true); }
     });
   });
-  raiz.classList.add('abas-prontas');
   ativar(0);
+  raiz.classList.add('abas-prontas');
 });
 
 // ---- Motion progressivo (desligado com "reduzir movimento") ----

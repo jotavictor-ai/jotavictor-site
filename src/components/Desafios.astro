@@ -15,17 +15,17 @@ const zap = whatsappCom('Oi, João! Vim pelo jotavictor.com. Meu desafio é: ');
       <h2 id="desafios-titulo">Qual é o desafio do <em class="acento">seu negócio?</em></h2>
     </header>
     <div class="abas" data-abas>
-      <div class="abas-lista" role="tablist" aria-label="Desafios">
+      <div class="abas-lista">
         {opcoes.map((o, i) => (
-          <button type="button" role="tab" id={`aba-${o.id}`} aria-controls={`painel-${o.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+          <button type="button" id={`aba-${o.id}`}>
             <span class="mono">0{i + 1}</span>{o.aba}
           </button>
         ))}
       </div>
       {opcoes.map((o) => (
-        <div class="painel" role="tabpanel" id={`painel-${o.id}`} aria-labelledby={`aba-${o.id}`} tabindex="0">
+        <section class="painel" id={`painel-${o.id}`} aria-labelledby={`titulo-${o.id}`}>
           <div class="painel-texto">
-            <h3>{o.titulo}</h3>
+            <h3 id={`titulo-${o.id}`}>{o.titulo}</h3>
             <p>{o.texto}</p>
             <p class="painel-ref mono">Referência: <span>{o.ref}</span></p>
           </div>
@@ -60,7 +60,7 @@ const zap = whatsappCom('Oi, João! Vim pelo jotavictor.com. Meu desafio é: ');
               </div>
             )}
           </div>
-        </div>
+        </section>
       ))}
     </div>
     <p class="desafios-cta"><a class="btn btn-primario" href={zap} target="_blank" rel="noopener"><IconeZap />Contar meu desafio no WhatsApp</a></p>
@@ -79,9 +79,8 @@ const zap = whatsappCom('Oi, João! Vim pelo jotavictor.com. Meu desafio é: ');
   .painel-ref { color: var(--muted-2); font-size: 11px; letter-spacing: 0.1em; line-height: 1.7; }
   .painel-ref span { color: var(--champagne); }
   .painel[hidden] { display: none; }
-  :global(html.js) .abas-lista { display: flex; gap: 8px; margin-bottom: 18px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
-  :global(html.js) .painel + .painel { margin-top: 0; }
-  :global(html.js) .abas:not(.abas-prontas) .painel ~ .painel { display: none; }
+  .abas-prontas .abas-lista { display: flex; gap: 8px; margin-bottom: 18px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+  .abas-prontas .painel + .painel { margin-top: 0; }
   [role='tab'] { flex: none; display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--muted); font: 550 15.5px/1 var(--sans); cursor: pointer; transition: background-color 0.3s, color 0.3s, border-color 0.3s; }
   [role='tab'] .mono { font-size: 11px; color: var(--muted-2); }
   [role='tab']:hover { color: var(--ivory); border-color: var(--champagne); }
