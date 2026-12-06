@@ -3,6 +3,7 @@ import { extname, join, relative, resolve } from 'node:path';
 
 const root = resolve(process.argv[2] ?? 'dist');
 const origem = 'https://jotavictor.com';
+const host = new URL(origem).host;
 const erros = [];
 let urls = 0;
 let ancoras = 0;
@@ -39,6 +40,7 @@ function conferirUrl(arquivo, texto, base) {
   try { url = new URL(texto.replaceAll('&amp;', '&'), base); }
   catch { falha(arquivo, `URL inválida: ${texto}`); return; }
   if (url.protocol !== 'https:' && url.protocol !== 'http:') { falha(arquivo, `URL com protocolo inválido: ${texto}`); return; }
+  if (url.protocol === 'http:' && url.host === host) { falha(arquivo, `URL interna sem HTTPS: ${texto}`); return; }
   urls++;
   if (url.origin !== origem) return;
   const destino = arquivoDeUrl(url);

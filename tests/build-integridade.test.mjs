@@ -62,3 +62,12 @@ test('checagem rejeita fonte ausente referenciada pelo CSS gerado', () => {
     assert.match((r.stdout ?? '') + (r.stderr ?? ''), /fonte-inexistente\.woff2/);
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
+
+test('checagem rejeita link HTTP para o próprio domínio', () => {
+  const root = fixture((html) => html.replace('</body>', '<a href="http://jotavictor.com/">Teste</a></body>'));
+  try {
+    const r = rodar(root);
+    assert.notEqual(r.status, 0, 'checagem aceitou link HTTP para o próprio domínio');
+    assert.match((r.stdout ?? '') + (r.stderr ?? ''), /http:\/\/jotavictor\.com\//);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
