@@ -24,6 +24,8 @@ const trabalhos = defineCollection({
         .array(z.object({ src: image(), alt: z.string(), tipo: z.enum(['desktop', 'celular']) }))
         .default([]),
       visivel: z.boolean().default(true),
+    }).refine((d) => d.visual !== 'capturas' || (!!d.desktop && !!d.celular), {
+      message: 'visual=capturas exige imagens desktop e celular',
     }),
 });
 
