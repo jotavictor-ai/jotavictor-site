@@ -16,8 +16,21 @@ const { trabalho, proximo } = Astro.props;
 const d = trabalho.data;
 const { Content } = await render(trabalho);
 const titulo = `${d.cliente} · ${d.categoria} · João Victor`;
+const urlCase = new URL(`/trabalhos/${trabalho.id}/`, Astro.site).toString();
+const imagem = `/og-${trabalho.id}.jpg`;
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  '@id': `${urlCase}#entrega`,
+  name: d.cliente,
+  description: d.chamada,
+  dateCreated: String(d.ano),
+  creator: { '@id': 'https://jotavictor.com/#joao' },
+  image: new URL(imagem, Astro.site).toString(),
+  mainEntityOfPage: urlCase,
+};
 ---
-<Base titulo={titulo} descricao={`${d.chamada} ${d.resumo}`}>
+<Base titulo={titulo} descricao={d.chamada} imagem={imagem} jsonld={jsonld}>
   <article class="pagina-case">
     <header class="wrap pc-topo">
       <a class="pc-voltar mono" href="/#trabalhos">← Todos os trabalhos</a>
