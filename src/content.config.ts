@@ -2,6 +2,10 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+const urlWeb = z.string().url().refine((url) => ['http:', 'https:'].includes(new URL(url).protocol), {
+  message: 'URL deve usar HTTP ou HTTPS',
+});
+
 const trabalhos = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/trabalhos' }),
   schema: ({ image }) =>
@@ -14,7 +18,7 @@ const trabalhos = defineCollection({
       selo: z.string(),
       tags: z.array(z.string()),
       ano: z.number(),
-      url: z.string().url().optional(),
+      url: urlWeb.optional(),
       urlRotulo: z.string().optional(),
       // Visual do case: capturas reais ou a demonstração montada em código (Vidal)
       visual: z.enum(['capturas', 'vidal']).default('capturas'),
@@ -36,7 +40,7 @@ const laboratorio = defineCollection({
       ordem: z.number(),
       nome: z.string(),
       resumo: z.string(),
-      url: z.string().url(),
+      url: urlWeb,
       urlRotulo: z.string(),
       celular: image(),
       visivel: z.boolean().default(true),
