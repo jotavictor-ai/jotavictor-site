@@ -34,3 +34,19 @@ test('cada case oferece contato com o nome do projeto na mensagem', () => {
     assert.match(decodeURIComponent(href), new RegExp(cliente));
   }
 });
+
+test('todos os links de WhatsApp usam o número aprovado', () => {
+  const paginas = ['dist/index.html', 'dist/404.html', ...[
+    'rede-vidal', 'cdl-balsas', 'victor-oliveira',
+  ].map((slug) => `dist/trabalhos/${slug}/index.html`)];
+  for (const pagina of paginas) {
+    const html = readFileSync(pagina, 'utf8');
+    const links = [...html.matchAll(/href="(https:\/\/wa\.me\/[^\"]+)"/g)].map((m) => m[1]);
+    assert.ok(links.length > 0, `sem contato em ${pagina}`);
+    for (const href of links) {
+      const url = new URL(href.replaceAll('&amp;', '&'));
+      assert.equal(url.pathname, '/5584996887483', `número incorreto em ${pagina}`);
+      assert.ok(url.searchParams.get('text'), `mensagem vazia em ${pagina}`);
+    }
+  }
+});
