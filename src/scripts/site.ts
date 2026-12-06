@@ -11,6 +11,7 @@ const aoRolar = () => {
 };
 aoRolar();
 window.addEventListener('scroll', aoRolar, { passive: true });
+document.documentElement.classList.add('zap-pronto');
 
 // Fecha o menu do celular ao escolher um destino
 document.querySelectorAll<HTMLDetailsElement>('details.menu').forEach((menu) => {

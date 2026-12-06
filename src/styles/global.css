@@ -157,8 +157,8 @@ html.js .revela > *:nth-child(n + 6) { transition-delay: 0.4s; }
   .menu-painel a:hover { background: var(--graphite-2); }
   .menu-painel .btn { margin-top: 6px; }
   .zap-fixo { display: inline-flex; }
-  html.js .zap-fixo { transform: translateY(140%); opacity: 0; pointer-events: none; }
-  html.js .zap-fixo.mostrar { transform: none; opacity: 1; pointer-events: auto; }
+  html.zap-pronto .zap-fixo { transform: translateY(140%); opacity: 0; pointer-events: none; }
+  html.zap-pronto .zap-fixo.mostrar { transform: none; opacity: 1; pointer-events: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {

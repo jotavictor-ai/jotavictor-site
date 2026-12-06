@@ -20,6 +20,10 @@ addEventListener('load', () => {
   document.documentElement.dataset.s01Visible = visiveis(['presenca', 'ia', 'sistemas']).join(',');
   document.documentElement.dataset.s01Ready = String(raiz.classList.contains('abas-prontas'));
   document.documentElement.dataset.s01Selected = abas.map(aba => aba.getAttribute('aria-selected')).join(',');
+  const zap = document.querySelector('[data-zap]');
+  const estiloZap = getComputedStyle(zap);
+  document.documentElement.dataset.s01Mobile = String(innerWidth < 900);
+  document.documentElement.dataset.s01ZapVisible = String(estiloZap.display !== 'none' && estiloZap.opacity !== '0' && estiloZap.pointerEvents !== 'none');
 });
 </script>`;
 
@@ -46,7 +50,7 @@ async function navegador({ bloquearModulo = false, semJs = false, ativarIa = fal
   const perfil = mkdtempSync(join(tmpdir(), 's01-chrome-'));
   try {
     const url = `http://127.0.0.1:${servidor.address().port}/index.html${ativarIa ? '?ativar-ia' : ''}`;
-    const args = ['--headless=new', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--no-first-run', `--user-data-dir=${perfil}`, '--dump-dom'];
+    const args = ['--headless=new', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--no-first-run', '--window-size=375,812', `--user-data-dir=${perfil}`, '--dump-dom'];
     args.push(url);
     return await new Promise((ok, falha) => {
       const chrome = spawn('/usr/bin/google-chrome', args);
@@ -89,6 +93,12 @@ test('com módulo bloqueado após o inline, os três desafios ficam visíveis', 
   assert.match(html, /<html[^>]*class="js"/);
   assert.equal(atributo(html, 'ready'), 'false');
   assert.equal(atributo(html, 'visible'), ids.join(','));
+});
+
+test('com módulo bloqueado, o contato flutuante continua visível no celular', async () => {
+  const html = await navegador({ bloquearModulo: true });
+  assert.equal(atributo(html, 'mobile'), 'true');
+  assert.equal(atributo(html, 'zap-visible'), 'true');
 });
 
 test('com módulo ativo, a segunda aba seleciona só o seu painel', async () => {
