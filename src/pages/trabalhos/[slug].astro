@@ -5,6 +5,8 @@ import Base from '../../layouts/Base.astro';
 import VisualCase from '../../components/VisualCase.astro';
 import Contato from '../../components/Contato.astro';
 import Seta from '../../components/Seta.astro';
+import IconeZap from '../../components/IconeZap.astro';
+import { whatsappCom } from '../../data/site';
 
 export async function getStaticPaths() {
   const todos = (await getCollection('trabalhos', ({ data }) => data.visivel)).sort((a, b) => a.data.ordem - b.data.ordem);
@@ -34,6 +36,7 @@ const titulo = `${d.cliente} · ${d.categoria} · João Victor`;
       <p class="pc-resumo">{d.resumo}</p>
       <div class="pc-texto"><Content /></div>
     </div>
+    <p class="wrap pc-contato"><a class="btn btn-primario" href={whatsappCom(`Oi, João! Vim pelo jotavictor.com e quero conversar sobre o projeto ${d.cliente}.`)} target="_blank" rel="noopener"><IconeZap />Chamar no WhatsApp</a></p>
     {d.extras.length > 0 && (
       <div class="wrap pc-extras">
         {d.extras.map((x) => x.tipo === 'desktop' ? (
@@ -66,6 +69,7 @@ const titulo = `${d.cliente} · ${d.categoria} · João Victor`;
   .pc-visual { margin-top: clamp(48px, 7vw, 96px); }
   .pc-corpo { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); margin-top: clamp(72px, 9vw, 130px); }
   .pc-resumo { font-size: clamp(20px, 2vw, 24px); line-height: 1.42; letter-spacing: -0.015em; }
+  .pc-contato { margin-top: 40px; }
   .pc-texto { color: var(--muted); font-size: 18px; }
   .pc-texto :global(h2) { color: var(--ivory); font-size: clamp(1.5rem, 2.4vw, 2rem); letter-spacing: -0.035em; margin: 48px 0 16px; }
   .pc-texto :global(h2:first-child) { margin-top: 0; }

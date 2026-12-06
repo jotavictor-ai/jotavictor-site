@@ -6,7 +6,6 @@ const opcoes = [
   { id: 'ia', aba: 'Inteligência artificial', titulo: 'IA trabalhando na sua rotina.', texto: 'Assistentes que consultam seus dados, respondem pelo WhatsApp e preparam o trabalho repetitivo. A decisão continua com você.', ref: 'Rede Vidal' },
   { id: 'sistemas', aba: 'Sistemas sob medida', titulo: 'Ferramentas do jeito que a sua operação funciona.', texto: 'Catálogos, painéis e sistemas internos para vender, organizar e acompanhar.', ref: 'CatálogoZap' },
 ];
-const zap = whatsappCom('Oi, João! Vim pelo jotavictor.com. Meu desafio é: ');
 ---
 <section id="desafios" class="secao desafios" aria-labelledby="desafios-titulo">
   <div class="wrap">
@@ -28,6 +27,7 @@ const zap = whatsappCom('Oi, João! Vim pelo jotavictor.com. Meu desafio é: ');
             <h3 id={`titulo-${o.id}`}>{o.titulo}</h3>
             <p>{o.texto}</p>
             <p class="painel-ref mono">Referência: <span>{o.ref}</span></p>
+            <p class="desafios-cta"><a class="btn btn-primario" href={whatsappCom(`Oi, João! Vim pelo jotavictor.com. Meu desafio é: ${o.aba}.`)} target="_blank" rel="noopener"><IconeZap />Contar meu desafio no WhatsApp</a></p>
           </div>
           <div class="demo" aria-hidden="true">
             {o.id === 'presenca' && (
@@ -63,7 +63,6 @@ const zap = whatsappCom('Oi, João! Vim pelo jotavictor.com. Meu desafio é: ');
         </section>
       ))}
     </div>
-    <p class="desafios-cta"><a class="btn btn-primario" href={zap} target="_blank" rel="noopener"><IconeZap />Contar meu desafio no WhatsApp</a></p>
     <p class="desafios-nota mono">Demonstrações ilustrativas</p>
   </div>
 </section>
