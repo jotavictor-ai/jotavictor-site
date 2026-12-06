@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { test } from 'node:test';
@@ -44,5 +44,21 @@ test('checagem rejeita página sem descrição', () => {
     const r = rodar(root);
     assert.notEqual(r.status, 0);
     assert.match((r.stdout ?? '') + (r.stderr ?? ''), /description/i);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test('checagem rejeita fonte ausente referenciada pelo CSS gerado', () => {
+  const root = fixture((html) => html);
+  try {
+    const nome = readdirSync(join(root, '_astro')).find((arquivo) => /^Base\..*\.css$/.test(arquivo));
+    assert.ok(nome, 'CSS base ausente');
+    const css = join(root, '_astro', nome);
+    const original = readFileSync(css, 'utf8');
+    const alterado = original.replace(/url\(\/_astro\/[^)]+\.woff2\)/, 'url(/_astro/fonte-inexistente.woff2)');
+    assert.notEqual(alterado, original, 'fonte não encontrada no CSS');
+    writeFileSync(css, alterado);
+    const r = rodar(root);
+    assert.notEqual(r.status, 0, 'checagem aceitou CSS com fonte ausente');
+    assert.match((r.stdout ?? '') + (r.stderr ?? ''), /fonte-inexistente\.woff2/);
   } finally { rmSync(root, { recursive: true, force: true }); }
 });

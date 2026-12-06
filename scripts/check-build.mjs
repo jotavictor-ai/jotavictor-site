@@ -18,11 +18,13 @@ const arquivoDeUrl = (url) => {
   return resolve(root, `.${nome}`);
 };
 const htmlFiles = [];
+const cssFiles = [];
 function percorrer(dir) {
   for (const entrada of readdirSync(dir, { withFileTypes: true })) {
     const path = join(dir, entrada.name);
     if (entrada.isDirectory()) percorrer(path);
     else if (path.endsWith('.html')) htmlFiles.push(path);
+    else if (path.endsWith('.css')) cssFiles.push(path);
   }
 }
 if (!existsSync(root)) { console.error(`build ausente: ${root}`); process.exit(1); }
@@ -81,6 +83,16 @@ for (const [arquivo, html] of paginas) {
       const painel = tags(html, 'section').find((tag) => atributo(tag, 'id') === `painel-${id}`);
       if (!painel || /\bhidden(?:\s|=|>)/.test(painel)) falha(arquivo, `fallback ausente: painel-${id}`);
     }
+  }
+}
+
+for (const arquivo of cssFiles) {
+  const base = new URL(`/${relative(root, arquivo).replaceAll('\\', '/')}`, origem);
+  const css = readFileSync(arquivo, 'utf8');
+  for (const [, duplas, simples, semAspas] of css.matchAll(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)/g)) {
+    const url = (duplas ?? simples ?? semAspas).trim();
+    if (url.startsWith('data:') || url.startsWith('#')) continue;
+    conferirUrl(arquivo, url, base);
   }
 }
 
