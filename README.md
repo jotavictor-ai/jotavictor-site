@@ -2,7 +2,7 @@
 
 Estúdio independente de tecnologia do **João Victor Gonçalves**, em Natal, RN. Sites, sistemas e inteligência artificial para empresas, do problema real à solução funcionando.
 
-**Ao vivo:** https://jotavictor.com
+**Domínio do projeto:** https://jotavictor.com
 
 ## Estrutura
 
@@ -31,6 +31,7 @@ Estúdio independente de tecnologia do **João Victor Gonçalves**, em Natal, RN
 | Copy aprovada e PRD | `docs/v2/` |
 
 Para esconder um item sem apagar, use `visivel: false` no Markdown.
+Trabalhos com `visual: capturas` (o padrão) exigem imagens `desktop` e `celular`. O visual `vidal` usa a demonstração própria da Rede Vidal. O build valida também os itens ocultos.
 
 ## Rodar localmente
 
@@ -38,7 +39,11 @@ Para esconder um item sem apagar, use `visivel: false` no Markdown.
 npm install
 npm run dev
 npm run build
+npm run check:site
+node --test --test-concurrency=1 tests/*.test.mjs
 ```
+
+Execute `check:site` e os testes após o build. O `package.json` não define comandos separados de lint ou typecheck.
 
 ## Contato
 

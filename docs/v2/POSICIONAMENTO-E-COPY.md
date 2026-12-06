@@ -1,6 +1,7 @@
 # jotavictor.com 2.0: posicionamento e copy
 
-Status: rascunho para aprovação do João (25/11/2026). Direção criativa aprovada pelo João em 25/11/2026.
+Registro histórico da copy de 25/11/2026. O texto implementado está em `src/`; este documento registra decisões e alternativas da época.
+Status na data: rascunho para aprovação do João. Direção criativa aprovada pelo João em 25/11/2026.
 Prazo: pronto antes da reunião da Ápice, sábado 05/12/2026.
 
 ## 1. Diagnóstico

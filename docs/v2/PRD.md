@@ -1,8 +1,10 @@
 # PRD jotavictor.com 2.0
 
+Registro histórico do planejamento de novembro e dezembro de 2026. As fases, datas e condições de publicação abaixo descrevem o plano original; não comprovam o estado atual do site. Para estrutura e verificações do código atual, consulte o [README](../../README.md).
+
 Dono do produto: João Victor. Contrato, QA e autorização entre fases: A.N.A.
 Executor de código: A.N.A. direto (decisão do João em 25/11/2026), com QA no navegador a cada fase.
-Branch de trabalho: `v2`. `master` continua sendo o site no ar até a publicação autorizada.
+Branch planejada: `v2`. A publicação em `master` dependia de autorização.
 Prazo: 05/12/2026 (reunião da Ápice). Copy e posicionamento: `docs/v2/POSICIONAMENTO-E-COPY.md`.
 
 ## Objetivo
