@@ -1,10 +1,10 @@
 // Contatos e links do site. Trocar aqui reflete em todas as páginas.
-const numero = '5584996887483';
+const numero = '5583999866719';
 const mensagem = 'Oi, João! Vim pelo jotavictor.com e quero conversar sobre um projeto.';
 
 export const contato = {
   whatsapp: `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`,
-  whatsappTexto: '(84) 99688-7483',
+  whatsappTexto: '(83) 99986-6719',
   email: 'contato@jotavictor.com',
   instagramFit: 'https://www.instagram.com/jotav.fit/',
   github: 'https://github.com/jotavictor-ai',
