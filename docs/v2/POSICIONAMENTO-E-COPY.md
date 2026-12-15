@@ -122,7 +122,7 @@ Título: **Produtos próprios.**
 Apoio: O que eu construo por conta própria, testando ideias no mundo real.
 
 - **CatálogoZap**: catálogo de vendas para representante comercial, com regras de preço, simulação de pedido e fechamento no WhatsApp. Em uso no meu campo com a linha Opella. → catalogozap.online
-- **Praxis**: tarefas, hábitos e foco no mesmo lugar, para transformar plano em ação no dia a dia. → dopraxis.vercel.app
+- **Praxis**: tarefas, hábitos e foco no mesmo lugar, para transformar plano em ação no dia a dia. → onepraxis.app
 - **Jota Fit**: treino, alimentação e evolução num app. → jota-fit.web.app
 
 Fora da vitrine: EncarteZap (parado), CarteiraZap, GoFluxo.
